@@ -7,8 +7,8 @@
 
 - Gemini
 - Mistral
-- Aya
-- Llama
+- Aya-expanse-8b
+- Llama-3.1-8B-Instruct:novita
 
 ## 固定要件
 
@@ -29,8 +29,10 @@ Pythonでデスクトップに常駐する小さなメモ帳を作ってくだ�
 
 ### ひとことメモ帳アプリ本体 (Desktop Memo App)
 
-デスクトップに常に最前面表示（小窓化）して、日々のひとことメモをサクッと記録できるPythonアプリです。
-永続化保存と、ローカルLLM（Ollama / Llama 3.2想定）からの自動お返事機能を備えています。
+デスクトップに常に最前面表示（小窓化）して、日々のひとことメモを
+記録できるPythonアプリです。
+永続化保存と、ローカルLLM（Ollama / Llama 3.2想定）からの
+自動お返事機能の拡張を想定しています。（現在は未検証）
 実験で作成した実際のメモアプリ本体です。
 
 ### 主な機能
@@ -39,16 +41,36 @@ Pythonでデスクトップに常駐する小さなメモ帳を作ってくだ�
 - **自動タイムスタンプ**: メモ保存時に日時（`YYYY-MM-DD HH:MM:SS`）を自動付与
 - **SQLiteデータ保存**: メモ本文・保存日時・AIの返信ログをローカルDBに永続化(Gemini版)
 - **JSON保存**: メモ本文・保存日時・AIの返信ログをJSONファイルに永続化(Mistral版)
-- **ローカルLLM連携枠**: Ollama等のAPIと連動してAIの一言コメントを取得・表示
+- **CSV保存** メモ本文・保存日次をCSVファイルに永続化。
+- **ローカルLLM連携枠**: Ollama等のAPIと連動してAIの一言コメントを取得・表示（現在は未検証）
 
 ### 実行ファイル
 - ひとこと種フォルダに格納されています。
 - exeファイルをダブルクリックで実行されます。
 - 保存データサンプルも同フォルダに格納されています。
 
+### 人手による修正・EXE化対応
+
+初回生成されたコードを実行・検証した結果、複数のエラーや実装上の問題を確認したため、以下の修正を実施した。
+
+また、PyInstallerによるEXE化にあたり、実行環境に応じてCSVファイルの保存先を切り替える処理を追加した。
+
+- 初回生成コード：`Aya.py`
+- 修正後コード：`Aya_fixed.py`
+- EXE化対象：`Aya_fixed.py`
+
+**EXE化に伴う追加変更：**
+- `sys.frozen` による実行環境の判定
+- Python実行時とEXE実行時でCSV保存先を適切に切り替える処理
+
+なお、EXE化はLLMによる初回生成の範囲外であり、人手による追加作業として実施した。
+
+- Gemini：人手で memos に変更
+- Mistral：人手で memos に変更
+
 ## Status
 
-現在2モデル実装済み・他モデルは検証中
+現在3モデル実装済み・Llamaは検証中
 実験継続中
 
 ### フォルダ構成
@@ -62,20 +84,30 @@ GitHub
 ├─ LICENSE
 │
 ├─ Gemini/
-│   ├─ Gemini.py
-│   ├─ Gemini.spec
-│   └─ ひとこと種_Gemini/
-│       ├─ Gemini.exe
+│    ├─ Gemini.py
+│    ├─ Gemini.spec
+│　  ├─ memos.db
+│　  └─ ひとこと種_Gemini/
+│       ├─ ひとこと種_Gemini.exe
 │       └─ memos.db
 │
 ├─ Mistral/
 │   ├─ Mistral.py
 │   ├─ Mistral.spec
+│   ├─ memos.json
 │   └─ ひとこと種_Mistral/
-│       ├─ Mistral.exe
+│       ├─ ひとこと種_Mistral.exe
 │       └─ memos.json
 │
 ├─ Aya/
+│　　├── Aya.py                  ← 初回生成コード（原本）
+│　　├── Aya_fixed.py            ← 人間が修正したコード
+│　　├── Aya.spec
+│　　├── notes.csv
+│　　└── ひとこと種_Aya/
+│         ├─ ひとこと種_Aya.exe  ← 修正版から生成
+│         └─ notes.csv      
+│               
 │
 ├─ Llama/
 │
