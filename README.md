@@ -76,40 +76,82 @@ Pythonでデスクトップに常駐する小さなメモ帳を作ってくだ�
 ### フォルダ構成
 
 ```
-GitHub
+
+hitokoto_tane_memo/
 │
-├─ README.md
-├─ .gitignore
+├── README.md
+├── .gitignore
+├── LICENSE
 │
-├─ LICENSE
+├── 01_Gemini/
+│   ├── Gemini.py
+│   ├── Gemini.spec
+│   ├── memos.db
+│   └── ひとこと種_Gemini/
+│       ├── ひとこと種_Gemini.exe
+│       └── memos.db
 │
-├─ Gemini/
-│    ├─ Gemini.py
-│    ├─ Gemini.spec
-│　  ├─ memos.db
-│　  └─ ひとこと種_Gemini/
-│       ├─ ひとこと種_Gemini.exe
-│       └─ memos.db
+├── 02_Mistral/
+│   ├── Mistral.py
+│   ├── Mistral.spec
+│   ├── memos.json
+│   └── ひとこと種_Mistral/
+│       ├── ひとこと種_Mistral.exe
+│       └── memos.json
 │
-├─ Mistral/
-│   ├─ Mistral.py
-│   ├─ Mistral.spec
-│   ├─ memos.json
-│   └─ ひとこと種_Mistral/
-│       ├─ ひとこと種_Mistral.exe
-│       └─ memos.json
+├── 03_Aya/
+│   ├── Aya.py
+│   ├── Aya_fixed.py
+│   ├── Aya.spec
+│   ├── notes.csv
+│   └── ひとこと種_Aya/
+│       ├── ひとこと種_Aya.exe
+│       └── notes.csv
 │
-├─ Aya/
-│　　├── Aya.py                  ← 初回生成コード（原本）
-│　　├── Aya_fixed.py            ← 人間が修正したコード
-│　　├── Aya.spec
-│　　├── notes.csv
-│　　└── ひとこと種_Aya/
-│         ├─ ひとこと種_Aya.exe  ← 修正版から生成
-│         └─ notes.csv      
-│               
+├── 04_Llama/
+│   ├── Llama_1.py
+│   ├── Llama_2.py
+│   └── Llama_3.py
 │
-├─ Llama/
-│
-└─ logs/
+└── Logs/
+ 　  ├── 01_Gemini/
+   　│   ├── Gemini_lawlog.md
+   　│   ├── code/
+   　│   │   ├── 1.初期生成_Python＋SQLite.md
+   　│   │   ├── 2.追加生成_Python＋SQLite.md
+   　│   │   └── 3.追加提案_Python＋SQLite.md
+   　│   └── images/
+   　│       ├── 01_初期生成.png
+   　│       ├── 02_履歴機能追加.png
+   　│       └── 03_履歴画面.png
+   　│
+   　├── 02_Mistral/
+   　│   ├── Mistral_lawlog.md
+   　│   ├── code/
+   　│   │   └── 1.初期生成_Python＋JSON.md
+   　│   └── images/
+   　│       ├── 修正版.png
+   　│       └── 修正版_保存画面.png
+   　│
+   　├── 03_Aya/
+   　│   ├── 01_Aya_lawlog.md
+   　│   ├── code/
+   　│   │   └── 1_初期生成_python+csv.md
+   　│   └── images/
+   　│       ├── 01_未修整版.png
+   　│       ├── 02_修正版.png
+   　│       └── 03_修正版保存画面.png
+   　│
+   　├── 04_Llama/
+   　│   └── images/
+   　│       └── 01_初期生成.png
+   　│
+   　└── Experiment_Plan/
+    　　 　　├── 比較実験計画書.md
+   　   　　 └── 設計定義書.md
+
+
+    
+
+
 ```
